@@ -13,15 +13,15 @@ from asgiref.sync import async_to_sync
 
 # Match Views
 @api_view(['GET', 'POST'])
-@permission_classes([IsAdminUser])  # Admin for POST
+@permission_classes([IsAdminUser])  # Only admin can POST
 def match_list_create(request):
     if request.method == 'GET':
-        matches = Match.objects.all()
+        # Fix ordering: provide a field name, e.g., 'created_at'
+        matches = Match.objects.all().order_by('-created_at')
         serializer = MatchCreateSerializer(matches, many=True)
         return Response(serializer.data)
     
     elif request.method == 'POST':
-        print("data", request.data)
         serializer = MatchCreateSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()

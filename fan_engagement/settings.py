@@ -69,8 +69,10 @@ CHANNEL_LAYERS = {
 
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://fan-engagement-1.onrender.com',
+    "https://api.dumbartonfootballclub.ca",
+    "http://api.dumbartonfootballclub.ca",
 ]
+
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -121,15 +123,25 @@ ASGI_APPLICATION = 'fan_engagement.asgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'fanengagementdb',        # Replace with your PostgreSQL database name
+        'USER': 'fanengagementdb',        # Replace with your PostgreSQL username
+        'PASSWORD': 'Luisito2002@',# Replace with your PostgreSQL password
+        'HOST': 'localhost',           # Or your DB server IP
+        'PORT': '5432',                # Default PostgreSQL port
     }
 }
-CSRF_TRUSTED_ORIGINS = [
-    'https://lamprey-included-lion.ngrok-free.app',
-]
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -183,10 +195,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST = 'smtp.hostinger.com'  # Hostinger SMTP server
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'moinul.hossain.in2019@gmail.com'
-EMAIL_HOST_PASSWORD = 'bmdynfpzqbykskdr'  # Ensure this is correct
+EMAIL_HOST_USER = 'hello@dumbartonfootballclub.ca'
+EMAIL_HOST_PASSWORD = 'Luisito2002!'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 

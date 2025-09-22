@@ -22,13 +22,20 @@ class Voting(models.Model):
 
     def clean(self):
         from django.core.exceptions import ValidationError
-        # Ensure selected_players are from the match
+
+        # Only validate selected_players if instance has a pk
+        if not self.pk:
+            return
+
         if self.selected_players.count() > 3:
             raise ValidationError("Cannot select more than 3 players.")
+
         for player in self.selected_players.all():
             if player not in self.match.selected_players.all():
                 raise ValidationError(
-                    f"Player {player.name} is not in this match.")
+                    f"Player {player.name} is not in this match."
+                )
+
 
     class Meta:
         unique_together = ('user', 'match')

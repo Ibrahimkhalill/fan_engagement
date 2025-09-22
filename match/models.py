@@ -45,6 +45,9 @@ class Match(models.Model):
         help_text='Timezone of the match (e.g., Asia/Dhaka, America/New_York)'
     )
     points_calculated = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)  # when created
+    updated_at = models.DateTimeField(auto_now=True, blank=True, null=True)      # every update
+
 
     def __str__(self):
         return f"{self.team_a} vs {self.team_b} on {self.date_time}"

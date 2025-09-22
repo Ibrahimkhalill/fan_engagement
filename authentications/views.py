@@ -31,9 +31,9 @@ User = get_user_model()
 def send_otp_email(email, otp):
     html_content = render_to_string('otp_email_template.html', {'otp': otp, 'email': email})
     msg = EmailMultiAlternatives(
-        subject='Your OTP Code',
+        subject='Your Verification Code',
         body=f'Your OTP is {otp}',
-        from_email='moinul.hossain.in2019@gmail.com',
+        from_email='hello@dumbartonfootballclub.ca',
         to=[email]
     )
     msg.attach_alternative(html_content, "text/html")
@@ -63,6 +63,7 @@ def register_user(request):
             "message": "User registered. Please verify your email with the OTP sent",
             "user": serializer.data
         }, status=status.HTTP_201_CREATED)
+    
     return error_response(code=400, details=serializer.errors)
 
 @api_view(['POST'])
